@@ -8,7 +8,7 @@ Implementação completa em **C++17** (utilizando apenas a biblioteca padrão) d
 
 ## 1. Equipe
 
-- **[Preencher com o(s) nome(s) do(s) componente(s) da equipe]**
+- Hipólito Gomes, Valque Pinho e Vinicíos Shedler.
 
 ---
 
@@ -24,15 +24,6 @@ Implementação completa em **C++17** (utilizando apenas a biblioteca padrão) d
 ```bash
 # Compilar o executável ./lzw_tool na raiz do projeto
 make
-
-# Compilar e executar a suíte de testes automatizados (unitários, integração e borda)
-make test
-
-# Gerar os arquivos de teste em tests/casos/ (use "make casos-rapido" para omitir os de 20 MB)
-make casos
-
-# Testes de integração: ida e volta com cmp, erros de CLI/formato e modo --debug
-make integracao
 
 # Remover artefatos de compilação e casos gerados
 make clean
