@@ -1,0 +1,16 @@
+# Artefatos de compilacao
+build/
+lzw_tool
+*.o
+
+# Casos de teste gerados (recrie com: make casos)
+tests/casos/
+
+# Arquivos gerados em testes manuais
+*.lzw
+
+# Editores / sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
