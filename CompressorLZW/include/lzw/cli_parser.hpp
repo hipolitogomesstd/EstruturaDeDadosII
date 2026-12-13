@@ -18,7 +18,7 @@ struct CliOptions {
 };
 
 /**
- * Parses and validates CLI arguments according to the specification:
+ * Lê e valida os argumentos na sintaxe da especificação:
  *   ./lzw_tool [--debug] <--com|--desc> <arquivo_entrada> <arquivo_saida>
  */
 class CliParser {

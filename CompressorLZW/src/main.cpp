@@ -8,8 +8,10 @@
 int main(int argc, char* argv[]) {
     try {
         const lzw::CliOptions options = lzw::CliParser::parse(argc, argv);
-        const lzw::LzwApplication app;
-        app.run(options, std::cout);
+        lzw::runApplication(options, std::cout);
+        if (!std::cout.flush()) {
+            throw lzw::IoError("Falha ao imprimir o rastro na saida padrao.");
+        }
         return 0;
     } catch (const lzw::LzwError& ex) {
         std::cerr << "Erro: " << ex.what() << '\n';

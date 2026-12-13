@@ -1,6 +1,5 @@
 #include "lzw/cli_parser.hpp"
 
-#include <sstream>
 #include <string_view>
 
 #include "lzw/types.hpp"
@@ -11,25 +10,18 @@ CliOptions CliParser::parse(int argc, const char* const argv[]) {
     const std::string program_name =
         (argc > 0 && argv[0] != nullptr) ? std::string(argv[0]) : "./lzw_tool";
 
-    if (argc != 4 && argc != 5) {
-        throw CliError("Numero invalido de argumentos.\n" + usage(program_name));
-    }
-
     CliOptions options;
     int index = 1;
-
-    if (argc == 5) {
-        if (std::string_view(argv[index]) != "--debug") {
-            throw CliError(
-                "Opcao invalida '" + std::string(argv[index]) +
-                "'. Quando presente, '--debug' deve preceder o modo.\n" +
-                usage(program_name));
-        }
+    if (argc > 1 && std::string_view(argv[1]) == "--debug") {
         options.debug = true;
         ++index;
     }
 
-    const std::string_view mode_arg(argv[index++]);
+    if (argc - index != 3) {
+        throw CliError("Numero invalido de argumentos.\n" + usage(program_name));
+    }
+
+    const std::string_view mode_arg(argv[index]);
     if (mode_arg == "--com") {
         options.mode = OperationMode::Compress;
     } else if (mode_arg == "--desc") {
@@ -39,8 +31,8 @@ CliOptions CliParser::parse(int argc, const char* const argv[]) {
                        "'. Esperado '--com' ou '--desc'.\n" + usage(program_name));
     }
 
-    options.input_path = argv[index++];
-    options.output_path = argv[index++];
+    options.input_path = argv[index + 1];
+    options.output_path = argv[index + 2];
 
     if (options.input_path.empty() || options.output_path.empty()) {
         throw CliError("Caminhos de arquivo nao podem ser vazios.\n" + usage(program_name));
@@ -50,10 +42,8 @@ CliOptions CliParser::parse(int argc, const char* const argv[]) {
 }
 
 std::string CliParser::usage(const std::string& program_name) {
-    std::ostringstream oss;
-    oss << "Uso: " << program_name
-        << " [--debug] <--com|--desc> <arquivo_entrada> <arquivo_saida>";
-    return oss.str();
+    return "Uso: " + program_name +
+           " [--debug] <--com|--desc> <arquivo_entrada> <arquivo_saida>";
 }
 
 }  // namespace lzw
